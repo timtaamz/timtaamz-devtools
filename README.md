@@ -2,13 +2,13 @@
   <img src="./assets/notebook.webp" width="100%" alt="Tamz’s notebook — Trying things. Breaking things. Learning things.">
 </p>
 
-<h1 align="center">Timtamz Toolbox</h1>
+<h1 align="center">Timtamz DevTools</h1>
 <p align="center">
   14 free tools for everyday tasks, Web3, design and coding.<br>
   Your input stays in your browser.
 </p>
 <p align="center">
-  <a href="https://timtaamz-devtools.vercel.app/"><strong>Open Toolbox ↗</strong></a> ·
+  <a href="https://timtaamz-devtools.vercel.app/"><strong>Open DevTools ↗</strong></a> ·
   <a href="#advanced-tools">Advanced tools</a> ·
   <a href="#development">Development</a> ·
   <a href="https://github.com/timtaamz/timtaamz-devtools/issues">Report a bug</a>

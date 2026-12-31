@@ -3,19 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timtamz Toolbox • Everyday tools</title>
+<title>Timtamz DevTools • Everyday tools</title>
 <meta name="description" content="Create QR codes, estimate Ethereum gas fees, convert mint times and build color palettes in your browser.">
 <link rel="icon" href="./assets/favicon.svg">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
-<header><a href="https://timtamz.vercel.app/"><b>T</b> Timtamz</a><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></header>
+<header><a href="https://timtamz.vercel.app/"><b>T</b> Timtamz</a><div class="links"><button id="motion" type="button" aria-pressed="false">Pause motion</button><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></div></header>
 <main>
 <section class="hero">
-<div class="art" role="img" aria-label="Tamz in a blue shirt"></div>
+<svg class="art" viewBox="-90 0 840 682" role="img" aria-label="Tamz thinking under a glowing light bulb" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <clipPath id="sticker">
+      <path d="M70 682 Q70 606 93 562 L93 459 Q117 394 166 373 L219 348 249 323 278 315 Q244 300 232 269 C143 197 190 37 309 40 Q399 2 466 99 Q486 124 484 159 Q515 220 477 255 L480 293 Q530 310 546 359 Q650 414 649 448 L649 540 Q648 558 596 682Z"/>
+    </clipPath>
+    <path id="shine" d="M0 -36 Q3 -3 29 0 Q3 3 0 36 Q-3 3 -29 0 Q-3 -3 0 -36Z"/>
+  </defs>
+  <g class="tamz">
+    <image href="./assets/notebook.webp" x="-1030" width="2048" height="682" clip-path="url(#sticker)"/>
+    <g class="blink">
+      <ellipse cx="347" cy="266" rx="11" ry="12" fill="#eed0ba"/>
+      <ellipse cx="418" cy="238" rx="11" ry="12" fill="#efd2bd"/>
+      <path d="M339 269q9 3 16-6m55-22q10 3 16-6" stroke="#241f1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g class="idea" stroke-linejoin="round" stroke-linecap="round" stroke-width="10" transform="translate(45 155) rotate(-12)">
+    <circle class="glow" r="88" fill="#ffdf63" opacity=".28"/>
+    <path d="M-24 58V36a48 48 0 1 1 48 0V58Z M-17 74H17" fill="#fff3aa" stroke="#20334a"/>
+    <path d="M-16 10l5-21L0 2l12-13 5 21M0-72v-19M-51-51l-15-15M51-51l15-15M-72 0H-88M72 0H88" fill="none" stroke="#2865aa"/>
+  </g>
+  <g fill="#2967ae">
+    <use href="#shine" x="617" y="134" class="spark"/>
+    <use href="#shine" x="687" y="230" class="spark second"/>
+    <path d="M-27 384Q35 383 111 305m-37 4 40-8-8 38" stroke="currentColor" stroke-width="6" stroke-dasharray="12 12" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
 <small>✦ TAMZ’S NOTES</small>
-<h1>Timtamz <em>Toolbox</em></h1>
+<h1 aria-label="Timtamz DevTools">Timtamz <em><span style="--i:0">D</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">T</span><span style="--i:4">o</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">s</span></em></h1>
 <p>Pick a tool and click <strong>Try example</strong> to see it in action.</p>
 </section>
 <div class="toolbar"><label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search tools…" aria-label="Search tools"></label>

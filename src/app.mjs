@@ -200,3 +200,16 @@ window.onkeydown = e=>{
 };
 render();
 openTool();
+
+const motion = $("#motion");
+function setPaused(paused) {
+  document.documentElement.classList.toggle("paused",paused);
+  motion.setAttribute("aria-pressed",String(paused));
+  motion.textContent = paused ? "Resume motion" : "Pause motion";
+}
+try { setPaused(localStorage.getItem("devtools-motion")==="paused"); } catch {}
+motion.onclick = () => {
+  const paused = !document.documentElement.classList.contains("paused");
+  setPaused(paused);
+  try { localStorage.setItem("devtools-motion",paused?"paused":"running"); } catch {}
+};
