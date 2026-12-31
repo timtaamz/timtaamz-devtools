@@ -1,4 +1,4 @@
-// TIMTAAMZ DevTools — dependency-free browser utilities.
+// Timtamz DevTools — dependency-free browser utilities.
 // User input remains in the browser. No network requests.
 const MASK=(1n<<64n)-1n;
 const ROT=[0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14];
