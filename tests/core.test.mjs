@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {keccak256,hashText,formatJSON,checksumAddress,inspectAddress,convertUnit,encodeBase64,decodeBase64,regexMatches,timestampInfo,colorDetails,markdownToHTML,decodeABI} from "../src/core.mjs";
+test("Ethereum Keccak-256 vectors",()=>{assert.equal(keccak256(""),"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470");assert.equal(keccak256("abc"),"0x4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45");});
+test("SHA-256 vector",async()=>assert.equal(await hashText("abc"),"0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
+test("JSON formatting and error path",()=>{assert.equal(formatJSON('{"a":1}'),'{\n  "a": 1\n}');assert.throws(()=>formatJSON("{broken"));});
+test("EIP-55 checksums",()=>{assert.equal(checksumAddress("0x52908400098527886e0f7030069857d2e4169ee7"),"0x52908400098527886E0F7030069857D2E4169EE7");assert.equal(inspectAddress("0x52908400098527886E0F7030069857D2E4169EE7").valid,true);assert.equal(inspectAddress("0x52908400098527886e0F7030069857D2E4169EE7").valid,false);assert.equal(inspectAddress("not-an-address").valid,false);});
+test("lossless wei/gwei/ETH conversions",()=>{assert.equal(convertUnit("1.25","eth","gwei"),"1250000000");assert.equal(convertUnit("1000000000000000000","wei","eth"),"1");assert.equal(convertUnit("0.000000001","eth","wei"),"1000000000");assert.throws(()=>convertUnit("0.1","wei","eth"));});
+test("UTF-8 base64 round trip",()=>{const text="Hello 🌍";assert.equal(decodeBase64(encodeBase64(text)),text);assert.throws(()=>decodeBase64("?!"));});
+test("regex matches and capture groups",()=>{const m=regexMatches("one 123 two 456","(\\d+)","g");assert.equal(m.count,2);assert.deepEqual(m.matches.map(x=>x.groups[0]),["123","456"]);});
+test("ISO and Unix timestamp",()=>{const a=timestampInfo("2027-01-01T00:00:00Z");assert.equal(a.unixSeconds,1798761600);assert.equal(timestampInfo("1798761600").iso,a.iso);});
+test("color metrics",()=>{const c=colorDetails("#fff");assert.equal(c.hex,"#FFFFFF");assert.deepEqual(c.hsl,{h:0,s:0,l:100});assert.equal(c.contrastBlack,21);});
+test("basic Markdown escapes raw HTML",()=>{const html=markdownToHTML("# Hello\n\n<script>alert(1)</script>");assert.ok(html.includes("<h1>Hello</h1>"));assert.ok(!html.includes("<script>"));});
+test("ABI uint, bool and address",()=>{const word=n=>BigInt(n).toString(16).padStart(64,"0");assert.deepEqual(decodeABI("0x"+word(42)+word(1),"uint256,bool"),["42",true]);assert.deepEqual(decodeABI("0x"+("0".repeat(24))+"52908400098527886e0f7030069857d2e4169ee7","address"),["0x52908400098527886e0f7030069857d2e4169ee7"]);});
+test("ABI dynamic UTF-8 string",()=>{const encoded="0x"+(32).toString(16).padStart(64,"0")+(2).toString(16).padStart(64,"0")+"6869".padEnd(64,"0");assert.deepEqual(decodeABI(encoded,"string"),["hi"]);});

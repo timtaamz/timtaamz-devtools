@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171915">
+<meta name="description" content="TIMTAAMZ DevTools — ten free, local-first developer and Web3 utilities. No login, no tracking, no backend.">
+<title>TIMTAAMZ — Developer Utilities</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/style.css">
+<script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="nav-panel" aria-label="Tools navigation">
+<div class="sidebar-top"><a class="brand" href="https://github.com/timtaamz" target="_blank" rel="noopener noreferrer"><span class="brand-square" aria-hidden="true">T</span><span>TIMTAAMZ</span></a><span class="lab-tag">/ LABS</span></div>
+<div class="nav-intro"><span class="eyebrow">FREE / LOCAL / OPEN</span><p>Tools for curious minds. <br>Built for the everyday.</p></div>
+<label class="search-label" for="search">FIND A UTILITY <kbd>⌘ K</kbd></label>
+<input id="search" class="search-input" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools">
+<nav id="tool-list" class="nav-list" aria-label="Available utilities"></nav>
+<div class="sidebar-footer"><span class="status-dot"></span> ALL SYSTEMS LOCAL <span class="footer-version">V1.0</span></div>
+</aside>
+<div class="content">
+<header class="topbar">
+<button type="button" id="menu-toggle" class="menu-button" aria-label="Toggle tools navigation">☰</button>
+<span class="breadcrumbs">TIMTAAMZ <span>/</span> THE WORKBENCH</span>
+<a class="github-link" href="https://github.com/timtaamz/timtaamz-devtools" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">SOURCE ↗</a>
+</header>
+<main id="main">
+<section class="hero"><div class="hero-kicker"><span class="blink-dot"></span> INDEPENDENT DIGITAL LAB <span class="hero-code">EST. 2027 — 001</span></div><h1>BUILD<span class="gold">.</span><br>BREAK<span class="gold">.</span><br>EXPLORE<span class="gold">.</span></h1><div class="hero-bottom"><p>YOUR EVERYDAY <strong>DEVELOPER TOOLKIT.</strong><br>POWERED BY CURIOSITY, NOT PAYWALLS.</p><div class="hero-mark">[ 10 UTILITIES / 0 API KEYS ]</div></div></section>
+<section class="workbench" aria-labelledby="tool-title"><div class="section-heading"><span class="section-label">01 / ACTIVE TOOL</span><span id="tool-number" class="section-counter">01 / 10</span></div>
+<div class="workbench-heading"><div><h2 id="tool-title">JSON Studio</h2><p id="tool-description">Format and validate JSON.</p></div><div class="stamp">LOCAL FIRST<br>NO BACKEND</div></div>
+<div id="workbench" class="workbench-content"></div>
+</section>
+<section class="principles"><div class="section-heading"><span class="section-label">02 / LAB PRINCIPLES</span><span class="section-counter">NO DATA COLLECTED</span></div><div class="principles-grid"><article><span>01 —</span><h3>NO GATEKEEPING.</h3><p>All ten utilities are free to use. No account required.</p></article><article><span>02 —</span><h3>YOUR INPUT STAYS.</h3><p>Input is processed in your browser, not on our servers.</p></article><article><span>03 —</span><h3>OPEN BY DESIGN.</h3><p>Review the source, contribute fixes, and adapt it.</p></article></div></section>
+</main>
+<footer class="site-footer"><span>© <span id="year">2027</span> TIMTAAMZ LABS</span><span>STAY CURIOUS. KEEP BUILDING.</span><a href="https://github.com/timtaamz/timtaamz-devtools" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></footer>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
