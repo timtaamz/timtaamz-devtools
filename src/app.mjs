@@ -97,7 +97,9 @@ function render() {
       if (![t.id,t.title,t.description,t.category].join(" ").toLowerCase().includes(query)) continue;
       const card = el("button");
       card.dataset.tool = t.id;
-      card.append(el("small",t.category),el("strong",t.title),el("span",t.description),el("b","Open ↗"));
+      card.style.setProperty("--order",Math.min(node.childElementCount,5));
+      card.style.setProperty("--paper",["#fff0ad","#d5ecff","#d9f1d9","#f5dcf0"][all.indexOf(t)%4]);
+      card.append(el("small",t.category),el("strong",t.title),el("span",t.description),el("b","Open"));
       card.onclick = ()=>location.hash=t.id;
       node.append(card);
     }
