@@ -41,7 +41,7 @@ Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search 
 | | Markdown Studio | Previews Markdown for a README. |
 | **Coding** | JSON Studio | Formats JSON and checks for errors. |
 | | Base64 Studio | Encodes and decodes UTF-8 text. |
-| | Regex Playground | Finds patterns such as email addresses. |
+| | Regex Playground | Finds patterns such as issue IDs. |
 | | Timestamp Converter | Converts between Unix timestamps and ISO dates. |
 | | Hash Generator | Generates SHA-256 and Keccak-256 hashes. |
 
@@ -95,6 +95,6 @@ Include reproduction steps, expected behavior and actual results in bug reports.
 
 ---
 
-Illustration from the [Timtaamz profile](https://github.com/timtaamz/timtaamz). The [QR module](./src/qr.mjs) adapts Kazuhiko Arase’s encoder from `qrcode-terminal/vendor/QRCode`.
+Illustration from the [Timtamz profile](https://github.com/timtaamz/timtaamz). The [QR module](./src/qr.mjs) adapts Kazuhiko Arase’s encoder from `qrcode-terminal/vendor/QRCode`.
 
-[MIT License](./LICENSE) © 2027 Timtaamz · [Website](https://timtamz.vercel.app/) · [X](https://x.com/Timtamzz_) · [GitHub](https://github.com/timtaamz)
+[MIT License](./LICENSE) © 2027 Timtamz · [Website](https://timtamz.vercel.app/) · [X](https://x.com/Timtamzz_) · [GitHub](https://github.com/timtaamz)
