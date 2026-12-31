@@ -1,15 +1,15 @@
-# TIMTAAMZ DevTools
+# Timtamz Toolbox
 
-**BUILD. BREAK. EXPLORE.**
-
-An independent open-source lab with ten free, local-first utilities for developers, designers, and Web3 explorers.
-
-> **Status:** Preview in review. Not merged or deployed to production.
+14 browser utilities with Indonesian instructions and runnable examples. The notebook illustration comes from the Timtaamz profile. QR encoding uses a local ES module adapted from qrcode-terminal/vendor/QRCode.
 
 ## Utilities
 
 | Tool | Purpose |
 | --- | --- |
+| Bikin QR Code | Download a QR code as PNG |
+| Kalkulator Gas | Estimate ETH fees with manual Gwei input |
+| Waktu Mint | Convert UTC, WIB, WITA and WIT |
+| Palet Warna | Generate five shades from one color |
 | JSON Studio | Validate and format JSON |
 | Hash Generator | SHA-256 and Ethereum-compatible Keccak-256 |
 | ABI Decoder | Decode supported Ethereum ABI types |
@@ -61,3 +61,4 @@ Open an issue describing the problem and expected behavior. Include focused test
 [MIT License](./LICENSE) © 2027 TIMTAAMZ.
 
 [Website](https://timtamz.vercel.app/) · [X](https://x.com/Timtamzz_) · [GitHub](https://github.com/timtaamz)
+
