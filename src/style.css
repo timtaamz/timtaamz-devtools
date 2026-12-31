@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{color:#1e3043;--blue:#235eaa;--line:#21354b;font:16px/1.5 system-ui,sans-serif}
 body{margin:0;background:#f9f6ed repeating-linear-gradient(transparent 0 31px,#7196ba26 31px 32px);min-height:100vh}
-header,main{width:min(1120px,91%);margin:auto}
+header,main{width:calc(100% - 2 * clamp(16px,3vw,80px));margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:2px solid}
 a{color:var(--blue);font-weight:700}
 header a{text-decoration:none}
@@ -21,8 +21,8 @@ input,textarea,select{width:100%;display:block}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 32px}
 nav button{border-radius:25px;padding:6px 16px;font-size:14px}
 [aria-pressed=true],form button:first-child{background:var(--blue);color:white}
-#cards,#advanced{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-[data-tool]{display:flex;align-items:start;flex-direction:column;text-align:left;position:relative;gap:10px;padding:26px 19px 18px;border:1px solid #22334436;border-radius:3px;box-shadow:2px 5px 0 #293f5320;background:#fff0ad;transition:transform .18s}
+#cards,#advanced{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+[data-tool]{overflow-wrap:anywhere;display:flex;align-items:start;flex-direction:column;text-align:left;position:relative;gap:10px;padding:26px 19px 18px;border:1px solid #22334436;border-radius:3px;box-shadow:2px 5px 0 #293f5320;background:#fff0ad;transition:transform .18s}
 [data-tool]:nth-child(4n+2){background:#d5ecff}
 [data-tool]:nth-child(4n+3){background:#d9f1d9}
 [data-tool]:nth-child(4n+4){background:#f5dcf0}
@@ -67,3 +67,15 @@ canvas{width:min(100%,260px);display:block;margin:0 auto 14px;image-rendering:pi
 @media(max-width:950px){.art{height:84%}}
 @media(max-width:650px){.art{top:0;height:auto;width:43%;max-width:190px}}
 @media(prefers-reduced-motion:reduce){[data-tool]{transition:none}}
+
+@media(min-width:1200px){
+ .hero{padding:clamp(44px,4vw,82px) 0 clamp(32px,3vw,66px)}
+ h1{font-size:clamp(84px,6.8vw,148px)}
+ .hero p{font-size:clamp(18px,1.25vw,26px);max-width:52ch}
+ #cards,#advanced{gap:clamp(20px,1.6vw,42px)}
+ [data-tool]{padding:clamp(26px,2vw,52px) clamp(20px,1.6vw,42px)}
+ [data-tool] strong{font-size:clamp(24px,1.7vw,40px)}
+ [data-tool] span,nav button,#search,summary,[data-tool] b{font-size:clamp(16px,1vw,22px)}
+ small{font-size:clamp(13px,.85vw,18px)}
+}
+@media(max-width:370px){h1{font-size:12vw}.hero small{font-size:9px}}

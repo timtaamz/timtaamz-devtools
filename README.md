@@ -1,102 +1,100 @@
 <p align="center">
-  <img src="./assets/notebook.webp" width="100%" alt="Tamz di halaman buku catatan bertuliskan Trying things. Breaking things. Learning things.">
+  <img src="./assets/notebook.webp" width="100%" alt="Tamz’s notebook — Trying things. Breaking things. Learning things.">
 </p>
 
 <h1 align="center">Timtamz Toolbox</h1>
-
 <p align="center">
-  14 alat gratis buat urusan sehari-hari, Web3, desain, dan coding.<br>
-  Semua input diproses langsung di browser.
+  14 free tools for everyday tasks, Web3, design and coding.<br>
+  Your input stays in your browser.
+</p>
+<p align="center">
+  <a href="https://timtaamz-devtools.vercel.app/"><strong>Open Toolbox ↗</strong></a> ·
+  <a href="#advanced-tools">Advanced tools</a> ·
+  <a href="#development">Development</a> ·
+  <a href="https://github.com/timtaamz/timtaamz-devtools/issues">Report a bug</a>
 </p>
 
-<p align="center">
-  <a href="https://timtaamz-devtools.vercel.app/"><strong>Buka website ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#alat-lanjutan">Alat lanjutan</a> &nbsp; · &nbsp;
-  <a href="#pengembangan">Pengembangan</a> &nbsp; · &nbsp;
-  <a href="https://github.com/timtaamz/timtaamz-devtools/issues">Laporkan bug</a>
-</p>
+## What would you like to make today?
 
-## Mau bikin apa hari ini?
+Pick a tool and click **Try example** to see a working result. Then replace the sample with your own input.
 
-Pilih alat, lalu klik **Coba contoh** untuk melihat hasilnya. Setelah itu, ganti isinya dengan data sendiri.
-
-| Kalau mau… | Pilih | Hasil |
+| Task | Tool | Result |
 | --- | --- | --- |
-| Bagikan link lewat QR | **Bikin QR Code** | Gambar PNG yang bisa diunduh |
-| Perkirakan biaya transaksi Ethereum | **Kalkulator Gas** | Estimasi dalam ETH dari jumlah gas dan harga Gwei yang kamu isi |
-| Cek jam mint di Indonesia | **Waktu Mint** | Tanggal dan jam dalam UTC, WIB, WITA, dan WIT |
-| Cari warna pendamping | **Palet Warna** | Lima variasi warna beserta kode HEX |
+| Share a link | **QR Code Generator** | A scannable PNG you can download |
+| Estimate an Ethereum fee | **Gas Calculator** | An estimate in ETH based on the gas units and Gwei price you enter |
+| Check a mint schedule | **Mint Time Converter** | Dates and times in UTC, WIB, WITA and WIT |
+| Find matching colors | **Color Palette** | Five shades with HEX codes |
 
 > [!TIP]
-> Misalnya, jadwal mint tertulis **1 Januari 2027 pukul 18.00 UTC**. Buka **Waktu Mint** dan klik **Coba contoh**. Di Jakarta, mint dimulai **2 Januari pukul 01.00 WIB**. Tanggalnya sudah berganti!
+> A mint scheduled for **1 January 2027 at 18:00 UTC** starts on **2 January at 01:00 WIB** in Jakarta. Try the example in Mint Time Converter to see where the date changes.
 
-## Alat lanjutan
+## Advanced tools
 
-Tekan <kbd>Ctrl</kbd> + <kbd>K</kbd> atau <kbd>⌘</kbd> + <kbd>K</kbd> untuk mencari alat berdasarkan nama atau kegunaannya.
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search by name or task.
 
-| Kategori | Alat | Kegunaan |
+| Category | Tool | What it does |
 | --- | --- | --- |
-| **Web3** | Address Checker | Cek format dan checksum alamat wallet EVM. |
-| | Unit Converter | Konversi ETH, Gwei, dan Wei tanpa pembulatan. |
-| | ABI Decoder | Baca parameter kontrak Ethereum dari data hex. |
-| **Design** | Color Studio | Cek HEX, RGB, HSL, dan kontras terhadap hitam atau putih. |
-| | Markdown Studio | Lihat tampilan README sebelum dipasang di GitHub. |
-| **Coding** | JSON Studio | Rapikan JSON dan temukan kesalahan format. |
-| | Base64 Studio | Ubah teks ke Base64 atau kembalikan ke teks asli. |
-| | Regex Playground | Cari pola dalam teks, misalnya alamat email. |
-| | Timestamp Converter | Ubah angka Unix menjadi tanggal atau sebaliknya. |
-| | Hash Generator | Buat sidik jari digital teks dengan SHA-256 atau Keccak-256. |
+| **Web3** | Address Checker | Checks EVM address format and checksum. |
+| | Unit Converter | Converts between ETH, Gwei and Wei without rounding. |
+| | ABI Decoder | Reads contract parameters from hexadecimal data. |
+| **Design** | Color Studio | Shows HEX, RGB, HSL and contrast against black and white. |
+| | Markdown Studio | Previews Markdown for a README. |
+| **Coding** | JSON Studio | Formats JSON and checks for errors. |
+| | Base64 Studio | Encodes and decodes UTF-8 text. |
+| | Regex Playground | Finds patterns such as email addresses. |
+| | Timestamp Converter | Converts between Unix timestamps and ISO dates. |
+| | Hash Generator | Generates SHA-256 and Keccak-256 hashes. |
 
 > [!IMPORTANT]
-> Jangan masukkan *seed phrase* atau *private key*. Address Checker hanya memeriksa format alamat dan checksum. Pastikan sendiri siapa penerimanya sebelum mengirim aset.
+> Never enter a seed phrase or private key. Address Checker cannot verify the recipient’s identity.
 
 <details>
-<summary><strong>Batasan tiap alat</strong></summary>
+<summary><strong>Tool limitations</strong></summary>
 
-- **Kalkulator Gas** memakai harga manual. Biaya aktual bisa berbeda dari estimasi.
-- **ABI Decoder** mendukung `uint256`, `int256`, `address`, `bool`, `bytes32`, `string`, dan `bytes`. Pastikan urutan dan tipe parameternya sesuai kontrak.
-- **Hash Generator** memakai Web Crypto untuk SHA-256. Keccak-256 berbeda dari SHA3-256.
-- **Regex Playground** menampilkan maksimal 200 kecocokan. Pola yang rumit tetap bisa memperlambat browser.
-- **Timestamp Converter** membaca angka dengan nilai absolut di bawah 100 miliar sebagai detik Unix. Angka lainnya dibaca sebagai milidetik.
-- **Markdown Studio** menampilkan HTML mentah sebagai teks dan hanya mendukung sebagian sintaks Markdown.
+- Gas Calculator uses manual prices. Actual fees may vary.
+- ABI Decoder supports `uint256`, `int256`, `address`, `bool`, `bytes32`, `string` and `bytes`. Check the parameter types and order against the contract.
+- Hash Generator uses Web Crypto for SHA-256. Keccak-256 differs from SHA3-256.
+- Regex Playground displays up to 200 matches. Complex patterns can still slow down your browser.
+- Timestamp Converter treats absolute values below 100 billion as Unix seconds and larger or equal values as milliseconds.
+- Markdown Studio escapes raw HTML and supports a subset of Markdown.
 
 </details>
 
-## Pengembangan
+## Development
 
 <details>
-<summary><strong>Jalankan di komputer sendiri</strong></summary>
+<summary><strong>Run locally</strong></summary>
 
-Siapkan Node.js 20 atau lebih baru dan Python 3. Buka terminal di folder repo, lalu jalankan perintah berikut.
+Install Node.js 20 or later and Python 3. From the repository root, run the following commands.
 
 ```sh
 npm run check
 python3 -m http.server 4173 --directory dist
 ```
 
-Di Windows, gunakan `py -m http.server 4173 --directory dist` kalau perintah `python3` tidak tersedia.
+On Windows, use `py -m http.server 4173 --directory dist` if `python3` is unavailable.
 
-Buka [localhost:4173](http://localhost:4173). Gunakan server lokal agar browser bisa memuat modul JavaScript. Jalankan ulang `npm run build` setelah mengubah kode sumber.
+Open [localhost:4173](http://localhost:4173) so the browser can load ES modules over HTTP. Rebuild after editing source files.
 
 </details>
 
 <details>
-<summary><strong>Tes, build, dan kontribusi</strong></summary>
+<summary><strong>Testing, builds and contributions</strong></summary>
 
-| Perintah | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `npm test` | Jalankan unit test. |
-| `npm run build` | Siapkan situs statis di folder `dist/`. |
-| `npm run check` | Jalankan tes dan build berurutan. |
+| `npm test` | Run unit tests. |
+| `npm run build` | Copy static assets to `dist/`. |
+| `npm run check` | Run tests and build the site. |
 
-GitHub Actions menjalankan tes dan build untuk pull request ke `main`. Hasil build bisa diunduh dari bagian **Artifacts** dengan nama `timtaamz-devtools-preview`. Untuk hosting statis, gunakan isi folder `dist/`.
+GitHub Actions tests and builds pull requests targeting `main`. Download the `timtaamz-devtools-preview` artifact from a successful run or serve the contents of `dist/` on a static host.
 
-Saat melaporkan bug, sertakan langkah untuk mengulang masalah, hasil yang muncul, dan hasil yang diharapkan. Gunakan data contoh tanpa kredensial atau informasi pribadi. Untuk perbaikan kode, tambahkan tes yang relevan dan jalankan `npm run check` sebelum membuka pull request.
+Include reproduction steps, expected behavior and actual results in bug reports. Use sample data without credentials or personal information. Add focused tests for fixes and run `npm run check` before opening a pull request.
 
 </details>
 
 ---
 
-Ilustrasi dari [profil Timtaamz](https://github.com/timtaamz/timtaamz). Modul [QR Code](./src/qr.mjs) diadaptasi dari `qrcode-terminal/vendor/QRCode` karya Kazuhiko Arase.
+Illustration from the [Timtaamz profile](https://github.com/timtaamz/timtaamz). The [QR module](./src/qr.mjs) adapts Kazuhiko Arase’s encoder from `qrcode-terminal/vendor/QRCode`.
 
-[MIT License](./LICENSE) © 2027 Timtaamz &nbsp; · &nbsp; [Website](https://timtamz.vercel.app/) &nbsp; · &nbsp; [X](https://x.com/Timtamzz_) &nbsp; · &nbsp; [GitHub](https://github.com/timtaamz)
+[MIT License](./LICENSE) © 2027 Timtaamz · [Website](https://timtamz.vercel.app/) · [X](https://x.com/Timtamzz_) · [GitHub](https://github.com/timtaamz)

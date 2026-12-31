@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timtamz Toolbox • Alat sehari-hari</title>
-<meta name="description" content="Bikin QR, hitung gas Ethereum, cek jadwal mint dan susun palet warna langsung di browser.">
+<title>Timtamz Toolbox • Everyday tools</title>
+<meta name="description" content="Create QR codes, estimate Ethereum gas fees, convert mint times and build color palettes in your browser.">
 <link rel="icon" href="./assets/favicon.svg">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
@@ -13,19 +13,19 @@
 <header><a href="https://timtamz.vercel.app/"><b>T</b> Timtamz</a><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></header>
 <main>
 <section class="hero">
-<div class="art" role="img" aria-label="Tamz dengan kemeja biru"></div>
-<small>✦ CATATAN TAMZ &nbsp; / &nbsp; 01</small>
+<div class="art" role="img" aria-label="Tamz in a blue shirt"></div>
+<small>✦ TAMZ’S NOTES &nbsp; / &nbsp; 01</small>
 <h1>Timtamz <em>Toolbox</em></h1>
-<p>Mau bikin apa hari ini? Pilih alat, lalu klik <strong>Coba contoh</strong> buat lihat cara kerjanya.</p>
+<p>What would you like to make today? Pick a tool and click <strong>Try example</strong> to see how it works.</p>
 </section>
-<input type="search" id="search" placeholder="Cari alat, misalnya QR atau waktu mint…" aria-label="Cari alat">
-<nav aria-label="Kategori"></nav>
-<section id="cards" aria-label="Alat pilihan"></section>
-<details><summary>Alat lanjutan</summary><div id="advanced"></div></details>
-<p hidden id="empty">Belum ketemu. Coba kata lain atau pilih Semua.</p>
-<footer>14 alat gratis · Data diproses di browser lo sendiri.</footer>
+<input type="search" id="search" placeholder="Search tools, e.g. QR code or mint time…" aria-label="Search tools">
+<nav aria-label="Categories"></nav>
+<section id="cards" aria-label="Featured tools"></section>
+<details><summary>Advanced tools</summary><div id="advanced"></div></details>
+<p hidden id="empty">No matches. Try another search or select All.</p>
+<footer>14 free tools · Your data stays in your browser.</footer>
 </main>
-<dialog aria-labelledby="title"><button id="close" aria-label="Tutup">×</button>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
 <small id="category"></small><h2 id="title"></h2><p id="hint"></p>
 <div id="workbench"></div><div role="status" id="status"></div></dialog>
 </body></html>

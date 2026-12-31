@@ -1,6 +1,6 @@
 import {formatJSON,hashText,decodeABI,convertUnit,inspectAddress,encodeBase64,decodeBase64,regexMatches,timestampInfo,colorDetails,markdownToHTML} from "./core.mjs";
 const tools=[
-{id:"json",title:"JSON Studio",symbol:"{}",category:"DEVELOPER",description:"Validate, format and inspect JSON without sending it anywhere.",fields:[{key:"source",label:"JSON INPUT",kind:"textarea",value:'{"project":"TIMTAAMZ","status":"experimental","tools":10}'},{key:"indent",label:"INDENTATION",kind:"select",value:"2",options:["2","4"]}],button:"FORMAT JSON",run:f=>formatJSON(f.source,Number(f.indent))},
+{id:"json",title:"JSON Studio",symbol:"{}",category:"DEVELOPER",description:"Validate, format and inspect JSON without sending it anywhere.",fields:[{key:"source",label:"JSON INPUT",kind:"textarea",value:'{"project":"TIMTAAMZ","status":"experimental","tools":14}'},{key:"indent",label:"INDENTATION",kind:"select",value:"2",options:["2","4"]}],button:"FORMAT JSON",run:f=>formatJSON(f.source,Number(f.indent))},
 {id:"hash",title:"Hash Generator",symbol:"#",category:"SECURITY",description:"Generate SHA-256 or Ethereum-compatible Keccak-256 hashes locally.",fields:[{key:"source",label:"TEXT TO HASH",kind:"textarea",value:"Build. Break. Explore."},{key:"algorithm",label:"ALGORITHM",kind:"select",value:"SHA-256",options:["SHA-256","Keccak-256"]}],button:"GENERATE HASH",run:async f=>await hashText(f.source,f.algorithm)},
 {id:"abi",title:"ABI Decoder",symbol:"0x",category:"WEB3",description:"Decode a supported subset of Ethereum ABI parameters. Optional 4-byte selector is detected.",fields:[{key:"data",label:"HEX-ENCODED ABI DATA",kind:"textarea",value:"0x"+(42).toString(16).padStart(64,"0")},{key:"types",label:"PARAMETER TYPES (COMMA SEPARATED)",value:"uint256"}],button:"DECODE PARAMETERS",run:f=>JSON.stringify(decodeABI(f.data,f.types),null,2)},
 {id:"units",title:"Unit Converter",symbol:"Ξ",category:"WEB3",description:"Lossless ETH, Gwei and Wei conversion using BigInt.",fields:[{key:"amount",label:"AMOUNT",value:"1.25"},{key:"from",label:"FROM",kind:"select",value:"eth",options:["eth","gwei","wei"]},{key:"to",label:"TO",kind:"select",value:"gwei",options:["wei","gwei","eth"]}],button:"CONVERT UNITS",run:f=>convertUnit(f.amount,f.from,f.to)+" "+f.to.toUpperCase()},
@@ -21,20 +21,20 @@ function el(tag, text = "") {
 const zones = ["UTC","WIB","WITA","WIT"];
 function mint({time,zone}) {
   const date = new Date(time + "Z");
-  if (!time || !Number.isFinite(+date)) throw Error("Isi tanggal dan jam mint.");
+  if (!time || !Number.isFinite(+date)) throw Error("Enter the mint date and time.");
   const offsets = [0,7,8,9];
   return zones.map((name,i) => {
     const local = new Date(+date + (offsets[i]-offsets[zones.indexOf(zone)])*3600000);
-    return name+"  "+local.toLocaleString("id-ID",{
+    return name+"  "+local.toLocaleString("en-GB",{
       timeZone:"UTC", dateStyle:"medium", timeStyle:"short"
     });
   }).join("\n");
 }
 function gas({units,price}) {
   if (!/^\d+$/.test(units) || !/^\d+(\.\d{1,9})?$/.test(price))
-    throw Error("Isi jumlah gas bulat dan harga Gwei dengan titik desimal.");
+    throw Error("Enter whole gas units and a price in Gwei with up to nine decimal places.");
   const total = BigInt(units)*BigInt(convertUnit(price,"gwei","wei"));
-  if (!total) throw Error("Jumlah dan harga gas harus di atas nol.");
+  if (!total) throw Error("Gas units and price must both be greater than zero.");
   return convertUnit(String(total),"wei","eth")+" ETH\n"+units+" gas × "+price+" Gwei";
 }
 function palette({base}) {
@@ -45,7 +45,7 @@ function palette({base}) {
 }
 function qr({source}, panel) {
   const bytes = new TextEncoder().encode(source);
-  if (!source.trim() || bytes.length>500) throw Error("Masukkan teks atau link hingga 500 byte.");
+  if (!source.trim() || bytes.length>500) throw Error("Enter text or a link up to 500 bytes.");
   const code = new QRCode(0,0);
   code.addData(String.fromCharCode(...bytes));
   code.make();
@@ -58,46 +58,46 @@ function qr({source}, panel) {
   code.modules.forEach((row,y)=>row.forEach((dark,x)=>{
     if (dark) ctx.fillRect((x+4)*8,(y+4)*8,8,8);
   }));
-  const link = el("a","Unduh QR (.png)");
+  const link = el("a","Download QR code (.png)");
   link.download = "timtamz-qr.png";
   link.href = canvas.toDataURL();
   panel.append(canvas,link);
   return source;
 }
 const featured = [
-  {id:"qr",title:"Bikin QR Code",category:"Everyday",description:"Ubah link atau teks jadi QR yang bisa dipindai dan diunduh.",fields:[{key:"source",label:"Link atau teks",value:"https://timtamz.vercel.app/"}],button:"Buat QR",run:qr},
-  {id:"gas",title:"Kalkulator Gas",category:"Web3",description:"Perkirakan biaya transaksi Ethereum dari jumlah gas dan harga per gas. Harga diisi manual.",fields:[{key:"units",label:"Perkiraan gas terpakai",value:"21000"},{key:"price",label:"Harga per gas (Gwei)",value:"12.5"}],button:"Hitung biaya",run:gas},
-  {id:"mint",title:"Waktu Mint",category:"Web3",description:"Cek jadwal mint dalam UTC, WIB, WITA, dan WIT, termasuk kalau ganti hari.",fields:[{key:"time",kind:"datetime-local",label:"Tanggal dan jam",value:"2027-01-01T18:00"},{key:"zone",label:"Zona waktu asal",kind:"select",options:zones,value:"UTC"}],button:"Ubah waktu",run:mint},
-  {id:"palette",title:"Palet Warna",category:"Design",description:"Pilih satu warna untuk dapat lima nuansa dari gelap ke terang beserta kode HEX.",fields:[{key:"base",kind:"color",label:"Warna dasar",value:"#3875cb"}],button:"Buat palet",run:palette}
+  {id:"qr",title:"QR Code Generator",category:"Everyday",description:"Turn a link or text into a scannable QR code and download it as a PNG.",fields:[{key:"source",label:"Link or text",value:"https://timtamz.vercel.app/"}],button:"Generate QR code",run:qr},
+  {id:"gas",title:"Gas Calculator",category:"Web3",description:"Estimate an Ethereum transaction fee using your own gas usage and price.",fields:[{key:"units",label:"Estimated gas units",value:"21000"},{key:"price",label:"Price per gas unit (Gwei)",value:"12.5"}],button:"Calculate fee",run:gas},
+  {id:"mint",title:"Mint Time Converter",category:"Web3",description:"See the mint date and time in UTC and all three Indonesian time zones.",fields:[{key:"time",kind:"datetime-local",label:"Date and time",value:"2027-01-01T18:00"},{key:"zone",label:"Source time zone",kind:"select",options:zones,value:"UTC"}],button:"Convert time",run:mint},
+  {id:"palette",title:"Color Palette",category:"Design",description:"Pick a base color to generate five shades with their HEX codes.",fields:[{key:"base",kind:"color",label:"Base color",value:"#3875cb"}],button:"Generate palette",run:palette}
 ];
 const hints = {
- json:"Rapikan data JSON yang berantakan dan cek apakah formatnya valid.",
- hash:"Buat sidik jari digital dari teks untuk membandingkan dua versi.",
- abi:"Baca nilai dari data kontrak Ethereum dengan memasukkan tipe parameternya.",
- units:"Ubah nominal ETH ke Gwei atau Wei dan sebaliknya.",
- address:"Cek format alamat wallet Ethereum. Hasil ini tidak menjamin pemiliknya tepercaya.",
- base64:"Ubah teks ke Base64 atau baca kembali teks aslinya.",
- regex:"Cari pola dalam teks, misalnya semua alamat email.",
- timestamp:"Baca waktu Unix sebagai tanggal atau ubah tanggal ISO ke angka Unix.",
- color:"Cek nilai RGB, HSL dan kontras warna dengan hitam atau putih.",
- markdown:"Lihat tampilan tulisan Markdown sebelum dipasang di README."
+ json:"Format messy JSON and check it for errors.",
+ hash:"Create a digital fingerprint of text to compare two versions.",
+ abi:"Read Ethereum contract data using the parameter types you supply.",
+ units:"Convert between ETH, Gwei and Wei without rounding.",
+ address:"Check an Ethereum address for formatting errors. This cannot verify who owns it.",
+ base64:"Encode text as Base64 or turn it back into readable text.",
+ regex:"Find patterns in text, such as email addresses.",
+ timestamp:"Convert a Unix timestamp to a date or an ISO date to a timestamp.",
+ color:"Check RGB, HSL and contrast against black and white.",
+ markdown:"Preview Markdown before adding it to your README."
 };
 for (const t of tools) {
   t.description = hints[t.id];
   t.category = ({WEB3:"Web3",DESIGN:"Design"})[t.category] || "Coding";
 }
 const all = [...featured,...tools];
-let category = "Semua";
+let category = "All";
 function render() {
   const query = $("#search").value.toLowerCase().trim();
   function list(node, items) {
     node.replaceChildren();
     for (const t of items) {
-      if (category!=="Semua" && category!==t.category) continue;
+      if (category!=="All" && category!==t.category) continue;
       if (![t.id,t.title,t.description,t.category].join(" ").toLowerCase().includes(query)) continue;
       const card = el("button");
       card.dataset.tool = t.id;
-      card.append(el("small",t.category),el("strong",t.title),el("span",t.description),el("b","Buka ↗"));
+      card.append(el("small",t.category),el("strong",t.title),el("span",t.description),el("b","Open ↗"));
       card.onclick = ()=>location.hash=t.id;
       node.append(card);
     }
@@ -106,11 +106,11 @@ function render() {
   list($("#advanced"),tools);
   const count = $("#advanced").childElementCount;
   $("details").hidden = !count;
-  $("summary").textContent = "Alat lanjutan ("+count+")";
-  $("details").open = !!query || category!=="Semua";
+  $("summary").textContent = "Advanced tools ("+count+")";
+  $("details").open = !!query || category!=="All";
   $("#empty").hidden = !!(count+$("#cards").childElementCount);
 }
-for (const name of ["Semua","Everyday","Web3","Design","Coding"]) {
+for (const name of ["All","Everyday","Web3","Design","Coding"]) {
   const btn = el("button",name);
   btn.setAttribute("aria-pressed",name===category);
   btn.onclick = ()=>{
@@ -141,7 +141,7 @@ function openTool() {
     label.append(field);
     form.append(label);
   }
-  const run = el("button",t.button), example = el("button","Coba contoh");
+  const run = el("button",t.button), example = el("button","Try example");
   example.type = "button";
   example.onclick = ()=>{
     for (const def of t.fields) form.elements.namedItem(def.key).value = def.value;
@@ -172,10 +172,10 @@ function openTool() {
         }
       } else if (t.id!=="qr") result.append(el("pre",text));
       if (t.id!=="qr") {
-        const copy = el("button",t.preview?"Salin HTML":"Salin hasil");
+        const copy = el("button",t.preview?"Copy HTML":"Copy result");
         copy.onclick = async ()=>{
-          try { await navigator.clipboard.writeText(text); copy.textContent="Tersalin ✓"; }
-          catch { $("#status").textContent="Browser memblokir akses clipboard."; }
+          try { await navigator.clipboard.writeText(text); copy.textContent="Copied ✓"; }
+          catch { $("#status").textContent="Your browser blocked clipboard access."; }
         };
         result.append(copy);
       }
