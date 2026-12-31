@@ -2,39 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171915">
-<meta name="description" content="TIMTAAMZ DevTools — ten free, local-first developer and Web3 utilities. No login, no tracking, no backend.">
-<title>TIMTAAMZ — Developer Utilities</title>
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timtamz DevTools • Everyday tools</title>
+<meta name="description" content="Create QR codes, estimate Ethereum gas fees, convert mint times and build color palettes in your browser.">
+<link rel="icon" href="./assets/favicon.svg">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar" id="nav-panel" aria-label="Tools navigation">
-<div class="sidebar-top"><a class="brand" href="https://github.com/timtaamz" target="_blank" rel="noopener noreferrer"><span class="brand-square" aria-hidden="true">T</span><span>TIMTAAMZ</span></a><span class="lab-tag">/ LABS</span></div>
-<div class="nav-intro"><span class="eyebrow">FREE / LOCAL / OPEN</span><p>Tools for curious minds. <br>Built for the everyday.</p></div>
-<label class="search-label" for="search">FIND A UTILITY <kbd>⌘ K</kbd></label>
-<input id="search" class="search-input" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools">
-<nav id="tool-list" class="nav-list" aria-label="Available utilities"></nav>
-<div class="sidebar-footer"><span class="status-dot"></span> ALL SYSTEMS LOCAL <span class="footer-version">V1.0</span></div>
-</aside>
-<div class="content">
-<header class="topbar">
-<button type="button" id="menu-toggle" class="menu-button" aria-label="Toggle tools navigation">☰</button>
-<span class="breadcrumbs">TIMTAAMZ <span>/</span> THE WORKBENCH</span>
-<a class="github-link" href="https://github.com/timtaamz/timtaamz-devtools" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">SOURCE ↗</a>
-</header>
-<main id="main">
-<section class="hero"><div class="hero-kicker"><span class="blink-dot"></span> INDEPENDENT DIGITAL LAB <span class="hero-code">EST. 2027 — 001</span></div><h1>BUILD<span class="gold">.</span><br>BREAK<span class="gold">.</span><br>EXPLORE<span class="gold">.</span></h1><div class="hero-bottom"><p>YOUR EVERYDAY <strong>DEVELOPER TOOLKIT.</strong><br>POWERED BY CURIOSITY, NOT PAYWALLS.</p><div class="hero-mark">[ 10 UTILITIES / 0 API KEYS ]</div></div></section>
-<section class="workbench" aria-labelledby="tool-title"><div class="section-heading"><span class="section-label">01 / ACTIVE TOOL</span><span id="tool-number" class="section-counter">01 / 10</span></div>
-<div class="workbench-heading"><div><h2 id="tool-title">JSON Studio</h2><p id="tool-description">Format and validate JSON.</p></div><div class="stamp">LOCAL FIRST<br>NO BACKEND</div></div>
-<div id="workbench" class="workbench-content"></div>
+<header><a href="https://timtamz.vercel.app/"><b>T</b> Timtamz</a><div class="links"><button id="motion" type="button" aria-pressed="false">Pause motion</button><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></div></header>
+<main>
+<section class="hero">
+<svg class="art" viewBox="-90 0 840 682" role="img" aria-label="Tamz thinking under a glowing light bulb" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <clipPath id="sticker">
+      <path d="M70 682 Q70 606 93 562 L93 459 Q117 394 166 373 L219 348 249 323 278 315 Q244 300 232 269 C143 197 190 37 309 40 Q399 2 466 99 Q486 124 484 159 Q515 220 477 255 L480 293 Q530 310 546 359 Q650 414 649 448 L649 540 Q648 558 596 682Z"/>
+    </clipPath>
+    <path id="shine" d="M0 -36 Q3 -3 29 0 Q3 3 0 36 Q-3 3 -29 0 Q-3 -3 0 -36Z"/>
+  </defs>
+  <g class="tamz">
+    <image href="./assets/notebook.webp" x="-1030" width="2048" height="682" clip-path="url(#sticker)"/>
+    <g class="blink">
+      <ellipse cx="347" cy="266" rx="11" ry="12" fill="#eed0ba"/>
+      <ellipse cx="418" cy="238" rx="11" ry="12" fill="#efd2bd"/>
+      <path d="M339 269q9 3 16-6m55-22q10 3 16-6" stroke="#241f1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g class="idea" stroke-linejoin="round" stroke-linecap="round" stroke-width="10" transform="translate(45 155) rotate(-12)">
+    <circle class="glow" r="88" fill="#ffdf63" opacity=".28"/>
+    <path d="M-24 58V36a48 48 0 1 1 48 0V58Z M-17 74H17" fill="#fff3aa" stroke="#20334a"/>
+    <path d="M-16 10l5-21L0 2l12-13 5 21M0-72v-19M-51-51l-15-15M51-51l15-15M-72 0H-88M72 0H88" fill="none" stroke="#2865aa"/>
+  </g>
+  <g fill="#2967ae">
+    <use href="#shine" x="617" y="134" class="spark"/>
+    <use href="#shine" x="687" y="230" class="spark second"/>
+    <path d="M-27 384Q35 383 111 305m-37 4 40-8-8 38" stroke="currentColor" stroke-width="6" stroke-dasharray="12 12" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+<small>✦ TAMZ’S NOTES</small>
+<h1 aria-label="Timtamz DevTools">Timtamz <em><span style="--i:0">D</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">T</span><span style="--i:4">o</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">s</span></em></h1>
+<p>Pick a tool and click <strong>Try example</strong> to see it in action.</p>
 </section>
-<section class="principles"><div class="section-heading"><span class="section-label">02 / LAB PRINCIPLES</span><span class="section-counter">NO DATA COLLECTED</span></div><div class="principles-grid"><article><span>01 —</span><h3>NO GATEKEEPING.</h3><p>All ten utilities are free to use. No account required.</p></article><article><span>02 —</span><h3>YOUR INPUT STAYS.</h3><p>Input is processed in your browser, not on our servers.</p></article><article><span>03 —</span><h3>OPEN BY DESIGN.</h3><p>Review the source, contribute fixes, and adapt it.</p></article></div></section>
+<div class="toolbar"><label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search tools…" aria-label="Search tools"></label>
+<nav aria-label="Categories"></nav></div>
+<section id="cards" aria-label="Featured tools"></section>
+<details><summary>Advanced tools</summary><div id="advanced"></div></details>
+<p hidden id="empty">No matches. Try another search or select All.</p>
+<footer>14 free tools · Your data stays in your browser.</footer>
 </main>
-<footer class="site-footer"><span>© <span id="year">2027</span> TIMTAAMZ LABS</span><span>STAY CURIOUS. KEEP BUILDING.</span><a href="https://github.com/timtaamz/timtaamz-devtools" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></footer>
-</div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
+<small id="category"></small><h2 id="title"></h2><p id="hint"></p>
+<div id="workbench"></div><div role="status" id="status"></div></dialog>
 </body></html>

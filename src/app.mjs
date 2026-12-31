@@ -1,35 +1,215 @@
 import {formatJSON,hashText,decodeABI,convertUnit,inspectAddress,encodeBase64,decodeBase64,regexMatches,timestampInfo,colorDetails,markdownToHTML} from "./core.mjs";
 const tools=[
-{id:"json",title:"JSON Studio",symbol:"{}",category:"DEVELOPER",description:"Validate, format and inspect JSON without sending it anywhere.",fields:[{key:"source",label:"JSON INPUT",kind:"textarea",value:'{"project":"TIMTAAMZ","status":"experimental","tools":10}'},{key:"indent",label:"INDENTATION",kind:"select",value:"2",options:["2","4"]}],button:"FORMAT JSON",run:f=>formatJSON(f.source,Number(f.indent))},
+{id:"json",title:"JSON Studio",symbol:"{}",category:"DEVELOPER",description:"Validate, format and inspect JSON without sending it anywhere.",fields:[{key:"source",label:"JSON INPUT",kind:"textarea",value:'{"project":"Timtamz","status":"experimental","tools":14}'},{key:"indent",label:"INDENTATION",kind:"select",value:"2",options:["2","4"]}],button:"FORMAT JSON",run:f=>formatJSON(f.source,Number(f.indent))},
 {id:"hash",title:"Hash Generator",symbol:"#",category:"SECURITY",description:"Generate SHA-256 or Ethereum-compatible Keccak-256 hashes locally.",fields:[{key:"source",label:"TEXT TO HASH",kind:"textarea",value:"Build. Break. Explore."},{key:"algorithm",label:"ALGORITHM",kind:"select",value:"SHA-256",options:["SHA-256","Keccak-256"]}],button:"GENERATE HASH",run:async f=>await hashText(f.source,f.algorithm)},
 {id:"abi",title:"ABI Decoder",symbol:"0x",category:"WEB3",description:"Decode a supported subset of Ethereum ABI parameters. Optional 4-byte selector is detected.",fields:[{key:"data",label:"HEX-ENCODED ABI DATA",kind:"textarea",value:"0x"+(42).toString(16).padStart(64,"0")},{key:"types",label:"PARAMETER TYPES (COMMA SEPARATED)",value:"uint256"}],button:"DECODE PARAMETERS",run:f=>JSON.stringify(decodeABI(f.data,f.types),null,2)},
 {id:"units",title:"Unit Converter",symbol:"Ξ",category:"WEB3",description:"Lossless ETH, Gwei and Wei conversion using BigInt.",fields:[{key:"amount",label:"AMOUNT",value:"1.25"},{key:"from",label:"FROM",kind:"select",value:"eth",options:["eth","gwei","wei"]},{key:"to",label:"TO",kind:"select",value:"gwei",options:["wei","gwei","eth"]}],button:"CONVERT UNITS",run:f=>convertUnit(f.amount,f.from,f.to)+" "+f.to.toUpperCase()},
 {id:"address",title:"Address Checker",symbol:"@​​",category:"WEB3",description:"Check EVM address structure and EIP-55 mixed-case checksums.",fields:[{key:"address",label:"EVM WALLET ADDRESS",value:"0x52908400098527886E0F7030069857D2E4169EE7"}],button:"CHECK ADDRESS",run:f=>JSON.stringify(inspectAddress(f.address.trim()),null,2)},
-{id:"base64",title:"Base64 Studio",symbol:"64",category:"DEVELOPER",description:"Encode or decode UTF-8 text in Base64 format.",fields:[{key:"source",label:"INPUT",kind:"textarea",value:"Hello from TIMTAAMZ ✦"},{key:"mode",label:"OPERATION",kind:"select",value:"Encode",options:["Encode","Decode"]}],button:"PROCESS BASE64",run:f=>f.mode==="Encode"?encodeBase64(f.source):decodeBase64(f.source)},
-{id:"regex",title:"Regex Playground",symbol:".*",category:"DEVELOPER",description:"Inspect matches and capture groups. Results are limited to 200 matches.",fields:[{key:"source",label:"TEST CONTENT",kind:"textarea",value:"hello@timtaamz.dev\nsupport@example.org"},{key:"pattern",label:"REGULAR EXPRESSION",value:"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}"},{key:"flags",label:"FLAGS",value:"gi"}],button:"FIND MATCHES",run:f=>JSON.stringify(regexMatches(f.source,f.pattern,f.flags),null,2)},
+{id:"base64",title:"Base64 Studio",symbol:"64",category:"DEVELOPER",description:"Encode or decode UTF-8 text in Base64 format.",fields:[{key:"source",label:"INPUT",kind:"textarea",value:"Hello from Timtamz ✦"},{key:"mode",label:"OPERATION",kind:"select",value:"Encode",options:["Encode","Decode"]}],button:"PROCESS BASE64",run:f=>f.mode==="Encode"?encodeBase64(f.source):decodeBase64(f.source)},
+{id:"regex",title:"Regex Playground",symbol:".*",category:"DEVELOPER",description:"Inspect matches and capture groups. Results are limited to 200 matches.",fields:[{key:"source",label:"TEST CONTENT",kind:"textarea",value:"Issue DEV-42\nFix DEV-108"},{key:"pattern",label:"REGULAR EXPRESSION",value:"DEV-\\d+"},{key:"flags",label:"FLAGS",value:"gi"}],button:"FIND MATCHES",run:f=>JSON.stringify(regexMatches(f.source,f.pattern,f.flags),null,2)},
 {id:"timestamp",title:"Timestamp Converter",symbol:"⌚",category:"DEVELOPER",description:"Convert ISO dates, Unix seconds and Unix milliseconds.",fields:[{key:"value",label:"ISO DATE OR UNIX TIMESTAMP",value:"2027-01-01T00:00:00Z"}],button:"CONVERT TIMESTAMP",run:f=>JSON.stringify(timestampInfo(f.value),null,2)},
 {id:"color",title:"Color Studio",symbol:"◈",category:"DESIGN",description:"Inspect HEX, RGB, HSL and contrast ratios against white and black.",fields:[{key:"hex",label:"HEX COLOR",value:"#D9AE74",placeholder:"#D9AE74"}],button:"ANALYZE COLOR",run:f=>JSON.stringify(colorDetails(f.hex),null,2)},
-{id:"markdown",title:"Markdown Studio",symbol:"MD",category:"DESIGN",description:"Preview basic Markdown in a sanitized, offline-friendly renderer. Raw HTML is escaped.",fields:[{key:"source",label:"MARKDOWN SOURCE",kind:"textarea",value:"# Hello, builders\n\n**TIMTAAMZ** is an open-source digital lab.\n\n- Explore new tools\n- Stay curious\n\n[Visit GitHub](https://github.com/timtaamz)"}],button:"RENDER MARKDOWN",run:f=>markdownToHTML(f.source),preview:true}
+{id:"markdown",title:"Markdown Studio",symbol:"MD",category:"DESIGN",description:"Preview basic Markdown in a sanitized, offline-friendly renderer. Raw HTML is escaped.",fields:[{key:"source",label:"MARKDOWN SOURCE",kind:"textarea",value:"# Hello, builders\n\n**Timtamz** is an open-source digital lab.\n\n- Explore new tools\n- Stay curious\n\n[Visit GitHub](https://github.com/timtaamz)"}],button:"RENDER MARKDOWN",run:f=>markdownToHTML(f.source),preview:true}
 ];
-const byId=new Map(tools.map(x=>[x.id,x]));const $=s=>document.querySelector(s),make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
-let active=byId.get((location.hash||"#json").slice(1))||tools[0],outputText="",filter="";
-const toolList=$("#tool-list"),formHost=$("#workbench"),search=$("#search"),title=$("#tool-title"),description=$("#tool-description"),toolNumber=$("#tool-number"),toast=$("#toast");
-function announce(message){toast.textContent=message;toast.classList.add("show");clearTimeout(announce.timer);announce.timer=setTimeout(()=>toast.classList.remove("show"),2600);}
-function renderNav(){toolList.replaceChildren();let visible=tools.filter(t=>(t.title+" "+t.category+" "+t.description).toLowerCase().includes(filter));for(const category of ["DEVELOPER","WEB3","SECURITY","DESIGN"]){const items=visible.filter(t=>t.category===category);if(!items.length)continue;toolList.append(make("p","nav-heading",category));for(const tool of items){const btn=make("button","nav-button"+(tool.id===active.id?" active":""),undefined);btn.type="button";btn.dataset.id=tool.id;btn.setAttribute("aria-current",tool.id===active.id?"page":"false");btn.append(make("span","nav-glyph",tool.symbol),make("span","nav-name",tool.title));btn.addEventListener("click",()=>{location.hash=tool.id;selectTool(tool.id);if(matchMedia("(max-width: 780px)").matches)$("#nav-panel").classList.remove("open");});toolList.append(btn);}}if(!visible.length)toolList.append(make("p","empty-search","No tools found."));}
-function createField(def){const wrapper=make("label","field"),caption=make("span","field-caption",def.label);wrapper.append(caption);let field;if(def.kind==="textarea"){field=make("textarea","field-control textarea");field.rows=6;field.spellcheck=false;}else if(def.kind==="select"){field=make("select","field-control");for(const o of def.options){const opt=make("option","",o);opt.value=o;field.append(opt);}}else{field=make("input","field-control");field.type="text";field.autocomplete="off";}field.name=def.key;field.value=def.value||"";if(def.placeholder)field.placeholder=def.placeholder;wrapper.append(field);return wrapper;}
-function selectTool(id){active=byId.get(id)||tools[0];renderNav();title.textContent=active.title;description.textContent=active.description;toolNumber.textContent=String(tools.indexOf(active)+1).padStart(2,"0")+" / "+String(tools.length).padStart(2,"0");formHost.replaceChildren();
-const form=make("form","tool-form");form.id="tool-form";const fields=make("div","fields");for(const def of active.fields)fields.append(createField(def));form.append(fields);
-const actions=make("div","form-actions"),submit=make("button","run-button",active.button),reset=make("button","ghost-button","RESET INPUTS");submit.type="submit";reset.type="reset";actions.append(submit,reset);form.append(actions);
-const outputPanel=make("section","output-panel"),outputHeader=make("div","output-header"),label=make("span","output-label","// OUTPUT"),copy=make("button","copy-button","COPY RESULT");copy.type="button";copy.disabled=true;outputHeader.append(label,copy);const output=make("pre","output-content","Output will appear here after running the tool.");output.setAttribute("aria-live","polite");const preview=make("div","markdown-preview");preview.hidden=true;outputPanel.append(outputHeader,output,preview);formHost.append(form,outputPanel);
-if(active.id==="color"){const swatch=make("div","swatch");swatch.style.background="#D9AE74";fields.prepend(swatch);}
-const fieldValues=()=>Object.fromEntries(new FormData(form).entries());
-form.addEventListener("submit",async event=>{event.preventDefault();submit.disabled=true;submit.textContent="PROCESSING...";output.classList.remove("error");try{const result=await active.run(fieldValues());outputText=String(result);copy.disabled=false;if(active.preview){preview.innerHTML=outputText;preview.hidden=false;output.hidden=true;}else{output.hidden=false;preview.hidden=true;output.textContent=outputText;}if(active.id==="color")fields.querySelector(".swatch").style.background=JSON.parse(outputText).hex;announce("Process complete · local only");}catch(error){outputText="";copy.disabled=true;output.hidden=false;preview.hidden=true;output.textContent=error instanceof Error?error.message:String(error);output.classList.add("error");announce("Check the input and try again");}finally{submit.disabled=false;submit.textContent=active.button;}});
-reset.addEventListener("click",()=>{outputText="";copy.disabled=true;output.hidden=false;preview.hidden=true;output.textContent="Output will appear here after running the tool.";output.classList.remove("error");if(active.id==="color")fields.querySelector(".swatch").style.background="#D9AE74";});
-copy.addEventListener("click",async()=>{if(!outputText)return;try{await navigator.clipboard.writeText(outputText);announce("Copied to clipboard");}catch{announce("Clipboard access denied by browser");}});
+import QRCode from "./qr.mjs";
+const $ = selector => document.querySelector(selector);
+function el(tag, text = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
 }
-search.addEventListener("input",()=>{filter=search.value.trim().toLowerCase();renderNav();});
-window.addEventListener("hashchange",()=>selectTool(location.hash.slice(1)));
-$("#menu-toggle").addEventListener("click",()=>$("#nav-panel").classList.toggle("open"));
-window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();search.select();}});
-$("#year").textContent=String(new Date().getUTCFullYear());
-selectTool(active.id);
+const zones = ["UTC","WIB","WITA","WIT"];
+function mint({time,zone}) {
+  const date = new Date(time + "Z");
+  if (!time || !Number.isFinite(+date)) throw Error("Enter the mint date and time.");
+  const offsets = [0,7,8,9];
+  return zones.map((name,i) => {
+    const local = new Date(+date + (offsets[i]-offsets[zones.indexOf(zone)])*3600000);
+    return name+"  "+local.toLocaleString("en-GB",{
+      timeZone:"UTC", dateStyle:"medium", timeStyle:"short"
+    });
+  }).join("\n");
+}
+function gas({units,price}) {
+  if (!/^\d+$/.test(units) || !/^\d+(\.\d{1,9})?$/.test(price))
+    throw Error("Enter whole gas units and a price in Gwei with up to nine decimal places.");
+  const total = BigInt(units)*BigInt(convertUnit(price,"gwei","wei"));
+  if (!total) throw Error("Gas units and price must both be greater than zero.");
+  return convertUnit(String(total),"wei","eth")+" ETH\n"+units+" gas × "+price+" Gwei";
+}
+function palette({base}) {
+  const {r,g,b} = colorDetails(base);
+  return [-.6,-.3,0,.35,.7].map(t => "#"+[r,g,b].map(c =>
+    Math.round(c*(1-Math.abs(t))+255*Math.max(0,t)).toString(16).padStart(2,"0")
+  ).join("").toUpperCase()).join("\n");
+}
+function qr({source}, panel) {
+  const bytes = new TextEncoder().encode(source);
+  if (!source.trim() || bytes.length>500) throw Error("Enter text or a link up to 500 bytes.");
+  const code = new QRCode(0,0);
+  code.addData(String.fromCharCode(...bytes));
+  code.make();
+  const canvas = el("canvas");
+  canvas.width = canvas.height = (code.moduleCount+8)*8;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "white";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "black";
+  code.modules.forEach((row,y)=>row.forEach((dark,x)=>{
+    if (dark) ctx.fillRect((x+4)*8,(y+4)*8,8,8);
+  }));
+  const link = el("a","Download QR code (.png)");
+  link.download = "timtamz-qr.png";
+  link.href = canvas.toDataURL();
+  panel.append(canvas,link);
+  return source;
+}
+const featured = [
+  {id:"qr",title:"QR Code Generator",category:"Everyday",description:"Turn a link or text into a scannable QR code and download it as a PNG.",fields:[{key:"source",label:"Link or text",value:"https://timtamz.vercel.app/"}],button:"Generate QR code",run:qr},
+  {id:"gas",title:"Gas Calculator",category:"Web3",description:"Estimate an Ethereum transaction fee using your own gas usage and price.",fields:[{key:"units",label:"Estimated gas units",value:"21000"},{key:"price",label:"Price per gas unit (Gwei)",value:"12.5"}],button:"Calculate fee",run:gas},
+  {id:"mint",title:"Mint Time Converter",category:"Web3",description:"See the mint date and time in UTC and all three Indonesian time zones.",fields:[{key:"time",kind:"datetime-local",label:"Date and time",value:"2027-01-01T18:00"},{key:"zone",label:"Source time zone",kind:"select",options:zones,value:"UTC"}],button:"Convert time",run:mint},
+  {id:"palette",title:"Color Palette",category:"Design",description:"Pick a base color to generate five shades with their HEX codes.",fields:[{key:"base",kind:"color",label:"Base color",value:"#3875cb"}],button:"Generate palette",run:palette}
+];
+const hints = {
+ json:"Format messy JSON and check it for errors.",
+ hash:"Create a digital fingerprint of text to compare two versions.",
+ abi:"Read Ethereum contract data using the parameter types you supply.",
+ units:"Convert between ETH, Gwei and Wei without rounding.",
+ address:"Check an Ethereum address for formatting errors. This cannot verify who owns it.",
+ base64:"Encode text as Base64 or turn it back into readable text.",
+ regex:"Find patterns in text, such as issue IDs.",
+ timestamp:"Convert a Unix timestamp to a date or an ISO date to a timestamp.",
+ color:"Check RGB, HSL and contrast against black and white.",
+ markdown:"Preview Markdown before adding it to your README."
+};
+for (const t of tools) {
+  t.description = hints[t.id];
+  t.category = ({WEB3:"Web3",DESIGN:"Design"})[t.category] || "Coding";
+}
+const all = [...featured,...tools];
+let category = "All";
+function render() {
+  const query = $("#search").value.toLowerCase().trim();
+  function list(node, items) {
+    node.replaceChildren();
+    for (const t of items) {
+      if (category!=="All" && category!==t.category) continue;
+      if (![t.id,t.title,t.description,t.category].join(" ").toLowerCase().includes(query)) continue;
+      const card = el("button");
+      card.dataset.tool = t.id;
+      card.style.setProperty("--order",Math.min(node.childElementCount,5));
+      card.style.setProperty("--paper",["#fff0ad","#d5ecff","#d9f1d9","#f5dcf0"][all.indexOf(t)%4]);
+      card.append(el("small",t.category),el("strong",t.title),el("span",t.description),el("b","Open"));
+      card.onclick = ()=>location.hash=t.id;
+      node.append(card);
+    }
+  }
+  list($("#cards"),featured);
+  list($("#advanced"),tools);
+  const count = $("#advanced").childElementCount;
+  $("details").hidden = !count;
+  $("summary").textContent = "Advanced tools ("+count+")";
+  $("details").open = !!query || category!=="All";
+  $("#empty").hidden = !!(count+$("#cards").childElementCount);
+}
+for (const name of ["All","Everyday","Web3","Design","Coding"]) {
+  const btn = el("button",name);
+  btn.setAttribute("aria-pressed",name===category);
+  btn.onclick = ()=>{
+    category = name;
+    for (const b of $("nav").children) b.setAttribute("aria-pressed",b===btn);
+    render();
+  };
+  $("nav").append(btn);
+}
+$("#search").oninput = render;
+const dialog = $("dialog");
+function openTool() {
+  const t = all.find(item=>item.id===location.hash.slice(1));
+  if (!t) return dialog.close();
+  $("#title").textContent = t.title;
+  $("#category").textContent = t.category;
+  $("#hint").textContent = t.description;
+  $("#status").textContent = "";
+  const form = el("form"), result = el("section"), actions = el("div");
+  for (const def of t.fields) {
+    const label = el("label",def.label);
+    const field = el(def.options?"select":def.kind==="textarea"?"textarea":"input");
+    if (field.tagName==="INPUT") field.type = def.kind || "text";
+    for (const option of def.options||[]) field.append(el("option",option));
+    field.name = def.key;
+    field.value = def.value;
+    field.required = def.key!=="flags";
+    label.append(field);
+    form.append(label);
+  }
+  const run = el("button",t.button), example = el("button","Try example");
+  example.type = "button";
+  example.onclick = ()=>{
+    for (const def of t.fields) form.elements.namedItem(def.key).value = def.value;
+    form.requestSubmit();
+  };
+  actions.append(run,example);
+  form.append(actions);
+  $("#workbench").replaceChildren(form,result);
+  let version = 0;
+  form.oninput = ()=>{version++;result.replaceChildren();$("#status").textContent="";};
+  form.onsubmit = async e=>{
+    e.preventDefault();
+    const ticket = ++version;
+    result.replaceChildren();
+    $("#status").textContent = "";
+    try {
+      const text = await t.run(Object.fromEntries(new FormData(form)),result);
+      if (ticket!==version) return;
+      if (t.preview) {
+        const preview = el("article");
+        preview.innerHTML = text;
+        result.append(preview);
+      } else if (t.id==="palette") {
+        for (const hex of text.split("\n")) {
+          const line = el("div",hex);
+          line.style.borderLeft = "70px solid "+hex;
+          result.append(line);
+        }
+      } else if (t.id!=="qr") result.append(el("pre",text));
+      if (t.id!=="qr") {
+        const copy = el("button",t.preview?"Copy HTML":"Copy result");
+        copy.onclick = async ()=>{
+          try { await navigator.clipboard.writeText(text); copy.textContent="Copied ✓"; }
+          catch { $("#status").textContent="Your browser blocked clipboard access."; }
+        };
+        result.append(copy);
+      }
+    } catch (err) {
+      if (ticket===version) result.replaceChildren(el("p",err.message));
+    }
+    result.scrollIntoView({block:"nearest"});
+  };
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$("#close").onclick = ()=>dialog.close();
+dialog.onclose = ()=>history.replaceState(null,"",location.pathname+location.search);
+window.onhashchange = openTool;
+window.onkeydown = e=>{
+  if (!dialog.open && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k") {
+    e.preventDefault();
+    $("#search").select();
+  }
+};
+render();
+openTool();
+
+const motion = $("#motion");
+function setPaused(paused) {
+  document.documentElement.classList.toggle("paused",paused);
+  motion.setAttribute("aria-pressed",String(paused));
+  motion.textContent = paused ? "Resume motion" : "Pause motion";
+}
+try { setPaused(localStorage.getItem("devtools-motion")==="paused"); } catch {}
+motion.onclick = () => {
+  const paused = !document.documentElement.classList.contains("paused");
+  setPaused(paused);
+  try { localStorage.setItem("devtools-motion",paused?"paused":"running"); } catch {}
+};
