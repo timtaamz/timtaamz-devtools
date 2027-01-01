@@ -85,6 +85,6 @@ For a fix, work on a branch, add a focused test where applicable. Try the affect
 
 ## 7. License and credits
 
-[MIT License](./LICENSE) © 2027 Timtamz.
+[Timtamz License](./LICENSE) © 2027 Timtamz.
 
 The animated notebook comes from the [Timtamz profile](https://github.com/timtaamz/timtaamz). The [QR module](./src/qr.mjs) adapts Kazuhiko Arase’s encoder from `qrcode-terminal/vendor/QRCode` and includes its licensing notices.
