@@ -104,13 +104,8 @@ function render() {
       node.append(card);
     }
   }
-  list($("#cards"),featured);
-  list($("#advanced"),tools);
-  const count = $("#advanced").childElementCount;
-  $("details").hidden = !count;
-  $("summary").textContent = "Advanced tools ("+count+")";
-  $("details").open = !!query || category!=="All";
-  $("#empty").hidden = !!(count+$("#cards").childElementCount);
+  list($("#cards"),all);
+  $("#empty").hidden = !!$("#cards").childElementCount;
 }
 for (const name of ["All","Everyday","Web3","Design","Coding"]) {
   const btn = el("button",name);
@@ -149,7 +144,13 @@ function openTool() {
     for (const def of t.fields) form.elements.namedItem(def.key).value = def.value;
     form.requestSubmit();
   };
-  actions.append(run,example);
+  const copyLink = el("button","Copy link");
+  copyLink.type = "button";
+  copyLink.onclick = async ()=>{
+    try { await navigator.clipboard.writeText(location.href); copyLink.textContent="Link copied ✓"; }
+    catch { $("#status").textContent="Your browser blocked clipboard access."; }
+  };
+  actions.append(run,example,copyLink);
   form.append(actions);
   $("#workbench").replaceChildren(form,result);
   let version = 0;
@@ -173,7 +174,7 @@ function openTool() {
           result.append(line);
         }
       } else if (t.id!=="qr") result.append(el("pre",text));
-      if (t.id!=="qr") {
+      {
         const copy = el("button",t.preview?"Copy HTML":"Copy result");
         copy.onclick = async ()=>{
           try { await navigator.clipboard.writeText(text); copy.textContent="Copied ✓"; }
