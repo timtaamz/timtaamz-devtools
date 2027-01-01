@@ -8,9 +8,9 @@ What time does a mint start in Jakarta? How much ETH would the transaction cost?
 
 Timtamz DevTools brings 14 small utilities together in one browser tab. Start with the four featured tools or open **Advanced tools** for ten more. Each one comes with a working example.
 
-[Open Timtamz DevTools](https://timtaamz-devtools.vercel.app/) · [Featured tools](#featured-tools) · [Advanced tools](#advanced-tools) · [Run locally](#run-locally) · [Report a bug](https://github.com/timtaamz/timtaamz-devtools/issues)
+[Open Timtamz DevTools](https://timtaamz-devtools.vercel.app/) · [2. Featured tools](#2-featured-tools) · [3. Advanced tools](#3-advanced-tools) · [Report a bug](https://github.com/timtaamz/timtaamz-devtools/issues)
 
-## Try a mint schedule
+## 1. Try a mint schedule
 
 1. Press **Ctrl+K** on Windows or Linux, or **Cmd+K** on macOS, to focus search. Type `mint` and open **Mint Time Converter**.
 2. Click **Try example**. It restores the sample inputs and runs the tool, replacing any edits in the form.
@@ -19,7 +19,7 @@ Timtamz DevTools brings 14 small utilities together in one browser tab. Start wi
 
 Search and category filters work together. If a tool seems missing, clear the search box and select **All**. You can also bookmark an open tool. Its URL contains the tool ID, while your form values stay out of the link.
 
-## Featured tools
+## 2. Featured tools
 
 Click a tool name to open it directly. The examples below use the built-in sample inputs.
 
@@ -30,7 +30,7 @@ Click a tool name to open it directly. The examples below use the built-in sampl
 | [Mint Time Converter](https://timtaamz-devtools.vercel.app/#mint) | Convert 18:00 UTC to **01:00 WIB the next day**. | Choose from UTC, WIB, WITA and WIT. The source zone determines how the input is interpreted. |
 | [Color Palette](https://timtaamz-devtools.vercel.app/#palette) | Start with `#3875CB` and get `#162F51`, `#27528E`, `#3875CB`, `#7EA5DD` and `#C3D6EF`. | The tool mixes the base with black and white. Shades can repeat at the extremes. |
 
-## Advanced tools
+## 3. Advanced tools
 
 Open **Advanced tools** below the featured cards or search directly. The examples show selected parts of each result.
 
@@ -59,30 +59,13 @@ Open **Advanced tools** below the featured cards or search directly. The example
 | [Timestamp Converter](https://timtaamz-devtools.vercel.app/#timestamp) | Convert `2027-01-01T00:00:00Z` to `1798761600` Unix seconds. | Absolute integer values below 100 billion count as seconds. Larger values and the threshold itself count as milliseconds. Include a zone in date-time strings. |
 | [Hash Generator](https://timtaamz-devtools.vercel.app/#hash) | Hash `Build. Break. Explore.` with SHA-256. The digest starts with `0xc8cd6525`. | Text input only. SHA-256 needs Web Crypto in a secure context such as HTTPS or localhost. The other option is Keccak-256, which differs from SHA3-256. |
 
-## Privacy
+## 4. Privacy
 
 The tools process input in your browser. Calculations run locally without sending form values to a server. The motion toggle saves your preference in local storage.
 
 Copying a result puts it on your system clipboard. Downloading a QR code saves the encoded content in an image that others can scan. Never paste private keys, seed phrases or credentials.
 
-## Run locally
-
-Use Node.js 20 or later and Python 3. From the repository root, run both commands.
-
-```sh
-npm run check
-python3 -m http.server 4173 --directory dist
-```
-
-On Windows, the server command can also be run as `py -m http.server 4173 --directory dist`. Open [localhost:4173](http://localhost:4173/) and rebuild after editing the source.
-
-| Command | What it runs |
-| --- | --- |
-| `npm test` | Run the Node.js tests in `tests/*.test.mjs`. |
-| `npm run build` | Copy the site into `dist/` and check required assets and imports. |
-| `npm run check` | Run the tests, then build if they pass. |
-
-## Repository guide
+## 5. Repository guide
 
 | Path | Purpose |
 | --- | --- |
@@ -94,13 +77,13 @@ On Windows, the server command can also be run as `py -m http.server 4173 --dire
 | [package.json](./package.json) · [scripts/build.mjs](./scripts/build.mjs) | Project commands and static build inputs. |
 | [tests/core.test.mjs](./tests/core.test.mjs) · [CI workflow](./.github/workflows/ci.yml) | Core tests and GitHub Actions checks for pull requests to main and pushes to main. |
 
-## Contributing
+## 6. Contributing
 
 [Open an issue](https://github.com/timtaamz/timtaamz-devtools/issues) with the tool name, browser, steps to reproduce, expected output and actual output. Use a small, fictional input that someone else can safely try.
 
-For a fix, work on a branch, add a focused test where applicable and run `npm run check`. Try the affected example in the built site before opening a pull request. For layout changes, check both narrow and wide screens.
+For a fix, work on a branch, add a focused test where applicable. Try the affected example before opening a pull request. For layout changes, check both narrow and wide screens.
 
-## License and credits
+## 7. License and credits
 
 [MIT License](./LICENSE) © 2027 Timtamz.
 
