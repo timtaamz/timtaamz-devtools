@@ -4,8 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timtamz • Devtools</title>
-<meta name="description" content="Create QR codes, estimate Ethereum gas fees, convert mint times and build color palettes in your browser.">
-<link rel="icon" href="clear.png" type="image/png"><link rel="apple-touch-icon" href="clear.png">
+<meta name="description" content="14 free developer tools in your browser: QR codes, Ethereum gas, mint times, color palettes, JSON, Base64, hashes and more. Nothing leaves your device.">
+<link rel="canonical" href="https://timtaamz-devtools.vercel.app/">
+<meta name="theme-color" content="#47634e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Timtamz Devtools">
+<meta property="og:title" content="Timtamz • Devtools">
+<meta property="og:description" content="14 free developer tools in your browser. Nothing leaves your device.">
+<meta property="og:url" content="https://timtaamz-devtools.vercel.app/">
+<meta property="og:image" content="https://timtaamz-devtools.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Timtamz • Devtools">
+<meta name="twitter:description" content="14 free developer tools in your browser. Nothing leaves your device.">
+<meta name="twitter:image" content="https://timtaamz-devtools.vercel.app/og.png">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="clear.png" type="image/png"><link rel="apple-touch-icon" href="clear.png">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
 <link rel="stylesheet" href="sage.css"></head>
@@ -13,15 +27,15 @@
 <header><a href="https://timtamz.vercel.app/">Timtamz</a><div class="links"><button id="motion" type="button" aria-pressed="false">Pause motion</button><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></div></header>
 <main>
 <section class="hero">
-<img class="art" src="sage.webp" alt="Timtamz">
+<img class="art" src="sage.webp" alt="Timtamz" fetchpriority="high">
 <small>✦ DEVELOPER NOTES</small>
 <h1 aria-label="Timtamz DevTools">Timtamz <em><span style="--i:0">D</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">t</span><span style="--i:4">o</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">s</span></em></h1>
 <p>Pick a tool and click <strong>Try example</strong> to see it in action.</p>
 </section>
 <div class="toolbar"><label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search tools…" aria-label="Search tools"></label>
 <nav aria-label="Categories"></nav></div>
-<section id="cards" aria-label="Featured tools"></section>
-<details><summary>Advanced tools</summary><div id="advanced"></div></details>
+<h2 class="tools-title">All 14 tools</h2>
+<section id="cards" aria-label="All tools"></section>
 <p hidden id="empty">No matches. Try another search or select All.</p>
 <footer>14 free tools · Your data stays in your browser.</footer>
 </main>
