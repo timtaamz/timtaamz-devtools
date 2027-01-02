@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {keccak256,hashText,formatJSON,checksumAddress,inspectAddress,convertUnit,encodeBase64,decodeBase64,regexMatches,timestampInfo,colorDetails,markdownToHTML,decodeABI} from "../src/core.mjs";
+import {keccak256,hashText,formatJSON,checksumAddress,inspectAddress,convertUnit,encodeBase64,decodeBase64,regexMatches,timestampInfo,colorDetails,markdownToHTML,decodeABI} from "../../src/core.mjs";
 test("Ethereum Keccak-256 vectors",()=>{assert.equal(keccak256(""),"0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470");assert.equal(keccak256("abc"),"0x4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45");});
 test("SHA-256 vector",async()=>assert.equal(await hashText("abc"),"0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
 test("JSON formatting and error path",()=>{assert.equal(formatJSON('{"a":1}'),'{\n  "a": 1\n}');assert.throws(()=>formatJSON("{broken"));});
