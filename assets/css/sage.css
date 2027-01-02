@@ -1,6 +1,6 @@
-@import url("/type.css");
+@import url("/assets/css/type.css");
 :root{--sage:#47634e;--blue:#395d48;--tt-sheet:#fffdf6;--tt-leaf:#e2ead9}
-@supports ((mask-image:url("portrait-mask.png")) or (-webkit-mask-image:url("portrait-mask.png"))){.hero img.art{border:none!important;outline:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain;aspect-ratio:1;-webkit-mask:url("portrait-mask.png") center/contain no-repeat;mask:url("portrait-mask.png") center/contain no-repeat}}
+@supports ((mask-image:url("../img/portrait-mask.png")) or (-webkit-mask-image:url("../img/portrait-mask.png"))){.hero img.art{border:none!important;outline:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain;aspect-ratio:1;-webkit-mask:url("../img/portrait-mask.png") center/contain no-repeat;mask:url("../img/portrait-mask.png") center/contain no-repeat}}
 .hero img.art{object-fit:contain;object-position:center bottom;max-height:100%}.hero em{color:#375942}.toolbar{border-block:1px solid #9aaa8e;padding-block:15px}header>a:first-child{letter-spacing:-1px;font-size:24px;font-weight:800}#cards article{box-shadow:3px 4px #344538;border-color:#344538}
 :focus-visible{outline:3px solid #b87d24;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
