@@ -3,8 +3,8 @@ import {join} from "node:path";
 const ROOT=new URL("../",import.meta.url);
 const DEST=new URL("../dist/",import.meta.url);
 await mkdir(DEST,{recursive:true});
-for(const path of ["index.html","src/app.mjs","src/core.mjs","src/style.css","assets/favicon.png","assets/notebook.webp","src/qr.mjs","assets/css/sage.css","assets/css/type.css","assets/css/fonts.css","assets/fonts/Caveat_700Bold.ttf","assets/fonts/nunito600.woff2","assets/fonts/nunito900.woff2","assets/img/clear.png","assets/img/portrait-mask.png","assets/img/sage.webp","assets/img/og.png","assets/img/favicon.ico","robots.txt","sitemap.xml"]){
-  const from=new URL(path,ROOT),to=new URL(path,DEST);
+for(const entry of [["src/index.html","index.html"],"src/app.mjs","src/core.mjs","src/style.css","assets/favicon.png","assets/notebook.webp","src/qr.mjs","assets/css/sage.css","assets/css/type.css","assets/css/fonts.css","assets/fonts/Caveat_700Bold.ttf","assets/fonts/nunito600.woff2","assets/fonts/nunito900.woff2","assets/img/clear.png","assets/img/portrait-mask.png","assets/img/sage.webp","assets/img/og.png","assets/img/favicon.ico",["assets/seo/robots.txt","robots.txt"],["assets/seo/sitemap.xml","sitemap.xml"]]){
+  const [path,dest]=Array.isArray(entry)?entry:[entry,entry];const from=new URL(path,ROOT),to=new URL(dest,DEST);
   await mkdir(new URL("./",to),{recursive:true});
   const file=await readFile(from);
   if(!file.length)throw new Error("Empty build input: "+path);
