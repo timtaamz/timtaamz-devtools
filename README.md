@@ -1,6 +1,7 @@
-<p align="center">
-  <img src="./assets/notebook.svg?v=2" width="100%" alt="Trying things. Breaking things. Learning things.">
-</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timtamz-devtools.png">
+  <img src="./assets/timtamz-devtools-lite.webp" width="100%" alt="Timtamz">
+</picture>
 
 # Timtamz DevTools
 
