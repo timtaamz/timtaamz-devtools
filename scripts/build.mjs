@@ -3,7 +3,7 @@ import {join} from "node:path";
 const ROOT=new URL("../",import.meta.url);
 const DEST=new URL("../dist/",import.meta.url);
 await mkdir(DEST,{recursive:true});
-for(const path of ["index.html","src/app.mjs","src/core.mjs","src/style.css","assets/favicon.png","assets/notebook.webp","src/qr.mjs","sage.css","type.css","fonts.css","Caveat_700Bold.ttf","nunito600.woff2","nunito900.woff2","clear.png","portrait-mask.png","sage.webp","og.png","favicon.ico","robots.txt","sitemap.xml"]){
+for(const path of ["index.html","src/app.mjs","src/core.mjs","src/style.css","assets/favicon.png","assets/notebook.webp","src/qr.mjs","assets/css/sage.css","assets/css/type.css","assets/css/fonts.css","assets/fonts/Caveat_700Bold.ttf","assets/fonts/nunito600.woff2","assets/fonts/nunito900.woff2","assets/img/clear.png","assets/img/portrait-mask.png","assets/img/sage.webp","assets/img/og.png","assets/img/favicon.ico","robots.txt","sitemap.xml"]){
   const from=new URL(path,ROOT),to=new URL(path,DEST);
   await mkdir(new URL("./",to),{recursive:true});
   const file=await readFile(from);
@@ -13,7 +13,7 @@ for(const path of ["index.html","src/app.mjs","src/core.mjs","src/style.css","as
 }
 const html=await readFile(new URL("index.html",DEST),"utf8");
 const script=await readFile(new URL("src/app.mjs",DEST),"utf8");
-for(const asset of ["./src/app.mjs","./src/style.css","sage.css","clear.png"])
+for(const asset of ["./src/app.mjs","./src/style.css","assets/css/sage.css","assets/img/clear.png"])
  if(!html.includes(asset))throw new Error("Missing HTML asset: "+asset);
 if(!script.includes("core.mjs"))throw new Error("Core module not imported");
 console.log("Build complete: dist/");
