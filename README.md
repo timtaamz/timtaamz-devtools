@@ -70,13 +70,13 @@ Copying a result puts it on your system clipboard. Downloading a QR code saves t
 
 | Path | Purpose |
 | --- | --- |
-| [index.html](./index.html) · [src/style.css](./src/style.css) | Page structure, notebook layout, animation and reduced-motion styles. |
+| [src/index.html](./src/index.html) · [src/style.css](./src/style.css) | Page structure, notebook layout, animation and reduced-motion styles. |
 | [src/app.mjs](./src/app.mjs) | Tool definitions, sample inputs, search, filters, dialogs and featured calculations. |
 | [src/core.mjs](./src/core.mjs) | Shared conversion, validation, hashing and formatting functions. |
 | [src/qr.mjs](./src/qr.mjs) | QR encoder used to draw the downloadable image. |
 | [assets/notebook.svg](./assets/notebook.svg) · [assets/notebook.webp](./assets/notebook.webp) | Animated README banner and the separate illustration used by the website. |
-| [package.json](./package.json) · [scripts/build.mjs](./scripts/build.mjs) | Project commands and static build inputs. |
-| [tests/core.test.mjs](./tests/core.test.mjs) · [CI workflow](./.github/workflows/ci.yml) | Core tests and GitHub Actions checks for pull requests to main and pushes to main. |
+| [package.json](./package.json) · [tools/build.mjs](./tools/build.mjs) | Project commands and static build inputs. |
+| [tools/tests/core.test.mjs](./tools/tests/core.test.mjs) · [CI workflow](./.github/workflows/ci.yml) | Core tests and GitHub Actions checks for pull requests to main and pushes to main. |
 
 ## 6. Contributing
 
