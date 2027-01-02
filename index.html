@@ -6,7 +6,7 @@
 <title>Timtamz • Devtools</title>
 <meta name="description" content="14 free developer tools in your browser: QR codes, Ethereum gas, mint times, color palettes, JSON, Base64, hashes and more. Nothing leaves your device.">
 <link rel="canonical" href="https://timtaamz-devtools.vercel.app/">
-<meta name="theme-color" content="#47634e">
+<meta name="theme-color" content="#f7f2e6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Timtamz Devtools">
 <meta property="og:title" content="Timtamz • Devtools">
@@ -19,24 +19,25 @@
 <meta name="twitter:title" content="Timtamz • Devtools">
 <meta name="twitter:description" content="14 free developer tools in your browser. Nothing leaves your device.">
 <meta name="twitter:image" content="https://timtaamz-devtools.vercel.app/assets/img/og.png">
-<link rel="icon" href="assets/img/favicon.ico" sizes="any"><link rel="icon" href="assets/img/clear.png" type="image/png"><link rel="apple-touch-icon" href="assets/img/clear.png">
+<link rel="icon" href="/assets/img/favicon.ico?v=portrait7" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/assets/img/avatar.png?v=portrait7" type="image/png" sizes="256x256"><link rel="apple-touch-icon" href="/assets/img/apple.png?v=portrait7"><link rel="stylesheet" href="/assets/css/folio.css"><script defer src="/assets/js/folio.js"></script>
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.mjs"></script>
 <link rel="stylesheet" href="assets/css/sage.css"></head>
-<body>
+<body data-book="devtools">
 <header><a href="https://timtamz.vercel.app/">Timtamz</a><div class="links"><button id="motion" type="button" aria-pressed="false">Pause motion</button><a href="https://github.com/timtaamz/timtaamz-devtools">GitHub ↗</a></div></header>
 <main>
 <section class="hero">
-<img class="art" src="assets/img/sage.webp" alt="Timtamz" fetchpriority="high">
-<small>✦ DEVELOPER NOTES</small>
+<img class="art" src="/assets/img/timtamz.webp" alt="Timtamz" fetchpriority="high">
+<small>01 &nbsp; / &nbsp; BROWSER UTILITIES</small>
 <h1 aria-label="Timtamz DevTools">Timtamz <em><span style="--i:0">D</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">t</span><span style="--i:4">o</span><span style="--i:5">o</span><span style="--i:6">l</span><span style="--i:7">s</span></em></h1>
-<p>Pick a tool and click <strong>Try example</strong> to see it in action.</p>
+<p>Fourteen tools that run in your browser. Choose a tool, run its example, then replace the sample with your data.</p>
+<div class="quicklinks"><a href="#json">Format JSON</a><a href="#timestamp">Unix timestamp</a><a href="#qr">Create QR</a></div>
 </section>
 <div class="toolbar"><label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search tools…" aria-label="Search tools"></label>
 <nav aria-label="Categories"></nav></div>
 <h2 class="tools-title">All 14 tools</h2>
 <section id="cards" aria-label="All tools"></section>
-<p hidden id="empty">No matches. Try another search or select All.</p>
+<p hidden id="empty">No matching tools. <button id="clearSearch" type="button">Reset search</button></p>
 <footer>14 free tools · Your data stays in your browser.</footer>
 </main>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
